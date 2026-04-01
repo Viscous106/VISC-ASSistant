@@ -1,0 +1,24 @@
+[Unit]
+Description=JARVIS Wake Word Listener (Ultra-Low Battery)
+After=graphical-session.target pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/home/viscous/Viscous/ASSistant/.venv/bin/python -m jarvis.listener
+WorkingDirectory=/home/viscous/Viscous/ASSistant
+Environment="XDG_RUNTIME_DIR=/run/user/%U"
+
+# Auto-restart on crash, wait 5s between restarts
+Restart=always
+RestartSec=5
+
+# Aggressive resource capping for battery life
+Nice=19
+CPUWeight=10
+MemoryHigh=80M
+MemoryMax=150M
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=default.target

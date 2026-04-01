@@ -1,0 +1,12 @@
+# .gitignore for ASSistant/JARVIS
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+models/*.onnx
+models/*.tflite
+!models/.gitkeep
+sounds/*.wav
+sounds/*.mp3
+!sounds/.gitkeep
+.env

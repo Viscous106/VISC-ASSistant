@@ -1,0 +1,49 @@
+# ============================================================
+#  JARVIS — Wake Word Configuration
+# ============================================================
+
+wake_word:
+  # Use a built-in openWakeWord model for now.
+  # Options: "hey_jarvis_v0.1", "alexa_v0.1", "hey_mycroft_v0.1", etc.
+  # Set to a file path (e.g., "./models/wake_up_daddys_home.onnx") for a custom model.
+  model: "hey_jarvis_v0.1"
+
+  # Detection threshold (0.0 - 1.0). Higher = fewer false positives, but harder to trigger.
+  threshold: 0.5
+
+  # Cooldown in seconds after a successful trigger (prevents double-fires).
+  cooldown: 5
+
+# ------------------------------------------------------------
+#  Actions — Apps to launch on wake word detection
+# ------------------------------------------------------------
+actions:
+  - app: firefox
+    workspace: 1
+
+  - app: kitty -e tmux
+    workspace: special
+
+  # Uncomment and customize:
+  # - app: discord
+  #   workspace: 2
+  # - app: spotify
+  #   workspace: 9
+
+# ------------------------------------------------------------
+#  Audio device settings
+# ------------------------------------------------------------
+audio:
+  # Number of reconnection attempts if the mic disappears.
+  retry_attempts: 20
+
+  # Base backoff in seconds (exponential: 0.5, 1, 2, 4, ...).
+  retry_backoff: 0.5
+
+# ------------------------------------------------------------
+#  Notifications
+# ------------------------------------------------------------
+notifications:
+  enabled: true
+  title: "JARVIS"
+  body: "Daddy's Home Protocol activated."
